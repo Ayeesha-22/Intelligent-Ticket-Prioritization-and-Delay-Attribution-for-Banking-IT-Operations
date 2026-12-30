@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+catboost_info/
+
+# Large model files
+saved_models/Random_Forest_F1_*.joblib
+saved_models/random_forest_model.pkl

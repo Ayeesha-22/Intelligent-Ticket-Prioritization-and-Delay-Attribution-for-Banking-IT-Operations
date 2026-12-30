@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ticket Prediction | TicketWise</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="{{ url_for('home') }}" class="logo">
+                <span class="logo-icon">T</span>
+                <span>TicketWise</span>
+            </a>
+
+            <nav>
+                <a href="{{ url_for('home') }}">Home</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <section class="prediction-section">
+
+        <div class="prediction-layout">
+
+            <!-- LEFT SIDE: INPUT FORM -->
+
+            <div class="prediction-container">
+
+                <span class="tagline">SLA BREACH PREDICTION</span>
+
+                <h1>Ticket Details</h1>
+
+                <p>
+                    Enter the banking IT ticket details
+                    to predict the SLA status.
+                </p>
+
+                <form action="{{ url_for('predict') }}" method="POST">
+
+                    <label>Time to First Response (Hours)</label>
+                    <input type="number" step="any" min="0"
+                           name="time_to_first_response_hrs" required>
+
+                    <label>Description Word Count</label>
+                    <input type="number" min="0"
+                           name="description_word_count" required>
+
+                    <label>Agent Queue Depth at Creation</label>
+                    <input type="number" min="0"
+                           name="agent_queue_depth_at_creation" required>
+
+                    <label>Number of Status Changes</label>
+                    <input type="number" min="0"
+                           name="num_status_changes" required>
+
+                    <label>Created Hour (0-23)</label>
+                    <input type="number" min="0" max="23"
+                           name="created_hour" required>
+
+                    <label>Affected Users Count</label>
+                    <input type="number" min="0"
+                           name="affected_users_count" required>
+
+                    <label>Created Month (1-12)</label>
+                    <input type="number" min="1" max="12"
+                           name="created_month" required>
+
+                    <label>Number of Interactions</label>
+                    <input type="number" min="0"
+                           name="num_interactions" required>
+
+                    <label>Number of Reassignments</label>
+                    <input type="number" min="0"
+                           name="num_reassignments" required>
+
+                    <label>Attachments Count</label>
+                    <input type="number" min="0"
+                           name="attachments_count" required>
+
+                    <label>Initial Assignment Correct?</label>
+                    <select name="initial_assignment" required>
+                        <option value="">Select an option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+
+                    <label>Related Incident Count</label>
+                    <input type="number" min="0"
+                           name="related_incident_count" required>
+
+                    <label>First Response SLA Breached?</label>
+                    <select name="first_response_sla_breached" required>
+                        <option value="">Select an option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+
+                    <button type="submit">
+                        Predict SLA Status
+                    </button>
+
+                </form>
+
+                <a href="{{ url_for('home') }}" class="back-button">
+                    Back to Homepage
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT SIDE: PREDICTION RESULT -->
+
+            <div class="prediction-result-card">
+
+                <h2>Prediction Result</h2>
+
+                {% if result is defined %}
+
+                    <p class="result-description">
+                        Random Forest Model Prediction
+                    </p>
+
+                    <h1 class="result-status
+                        {% if prediction == 1 %}
+                            breached
+                        {% else %}
+                            not-breached
+                        {% endif %}">
+                        {{ result }}
+                    </h1>
+
+                    <p class="result-description">
+                        Prediction Class: {{ prediction }}
+                    </p>
+
+                    <!-- Not Breached Probability -->
+
+                    <div class="probability-box">
+
+                        <div class="probability-heading">
+                            <h3>SLA Not Breached</h3>
+                            <strong>{{ probabilities["0"] }}%</strong>
+                        </div>
+
+                        <progress
+                            class="probability-progress not-breached-progress"
+                            value="{{ probabilities['0'] }}"
+                            max="100">
+                        </progress>
+
+                    </div>
+
+
+                    <!-- Breached Probability -->
+
+                    <div class="probability-box">
+
+                        <div class="probability-heading">
+                            <h3>SLA Breached</h3>
+                            <strong>{{ probabilities["1"] }}%</strong>
+                        </div>
+
+                        <progress
+                            class="probability-progress breached-progress"
+                            value="{{ probabilities['1'] }}"
+                            max="100">
+                        </progress>
+
+                    </div>
+
+                    <p class="result-note">
+                        Probabilities are model estimates
+                        for the two SLA classes.
+                    </p>
+
+                {% else %}
+
+                    <div class="empty-result">
+
+                        <h3>Waiting for Prediction</h3>
+
+                        <p>
+                            Enter all ticket details and click
+                            Predict SLA Status. Your prediction
+                            will appear here.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,978 @@
+
+/* =====================================
+   BASIC SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172b46;
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =====================================
+   NAVIGATION BAR
+===================================== */
+
+.navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e5eaf0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #102b4a;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    background: #102b4a;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 8px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #078b83;
+}
+
+
+/* =====================================
+   HOME / HERO SECTION
+===================================== */
+
+.hero {
+    background: linear-gradient(120deg, #102640, #173c5d);
+    color: white;
+    padding: 100px 0;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.tagline {
+    color: #65d8c9;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #62d4c7;
+}
+
+.hero-content > p {
+    color: #d5dfeb;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #0c9d91;
+    color: white;
+}
+
+.btn-secondary {
+    border: 1px solid white;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #08786f;
+}
+
+.btn-secondary:hover {
+    background: white;
+    color: #102640;
+}
+
+.hero-note {
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   HERO PROJECT CARD
+===================================== */
+
+.hero-card {
+    background: white;
+    color: #172b46;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.hero-card h3 {
+    font-size: 20px;
+}
+
+.card-subtitle,
+.card-note {
+    color: #8290a3;
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.stat-box {
+    background: #f0f5f9;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.stat-box h2 {
+    color: #102b4a;
+    font-size: 27px;
+}
+
+.stat-box p {
+    color: #718096;
+    font-size: 12px;
+}
+
+.ticket-status {
+    margin-top: 20px;
+}
+
+.ticket {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e8edf2;
+    font-size: 12px;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.critical {
+    background: #ffe4e4;
+    color: #c53030;
+}
+
+.high {
+    background: #fff0d5;
+    color: #a66b00;
+}
+
+.low {
+    background: #e1f5e8;
+    color: #24834b;
+}
+
+.card-note {
+    margin-top: 15px;
+}
+
+
+/* =====================================
+   COMMON SECTIONS
+===================================== */
+
+.section {
+    padding: 85px 0;
+}
+
+.light-section {
+    background: #f3f6fa;
+}
+
+.section-title {
+    max-width: 700px;
+    text-align: center;
+    margin: 0 auto 45px;
+}
+
+.section-title span {
+    color: #078b83;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    color: #102b4a;
+    font-size: 33px;
+    margin: 12px 0;
+}
+
+.section-title p {
+    color: #69788c;
+    font-size: 15px;
+}
+
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
+
+.about-box {
+    background: white;
+    border: 1px solid #e5eaf0;
+    padding: 35px;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.about-box h3 {
+    margin-bottom: 15px;
+    color: #102b4a;
+}
+
+.about-box p {
+    color: #65758a;
+}
+
+
+/* =====================================
+   PROBLEM AND BENEFITS CARDS
+===================================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid #e5eaf0;
+    padding: 25px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(16, 43, 74, 0.08);
+}
+
+.card-icon {
+    color: #078b83;
+    background: #e5f5f2;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.info-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: #718096;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   SOLUTION SECTION
+===================================== */
+
+.solution-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.solution-card {
+    background: white;
+    border: 1px solid #e5eaf0;
+    padding: 25px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.solution-card:hover {
+    border-color: #078b83;
+    transform: translateY(-5px);
+}
+
+.step {
+    color: #078b83;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.solution-card h3 {
+    margin: 17px 0 10px;
+    font-size: 17px;
+}
+
+.solution-card p {
+    color: #718096;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   MACHINE LEARNING MODELS
+===================================== */
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.model-card {
+    background: white;
+    border: 1px solid #e5eaf0;
+    padding: 30px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.model-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(16, 43, 74, 0.08);
+}
+
+.model-number {
+    color: #078b83;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.model-card h3 {
+    margin: 18px 0 12px;
+    color: #102b4a;
+}
+
+.model-card p,
+.model-card ul {
+    color: #718096;
+    font-size: 13px;
+}
+
+.model-card ul {
+    padding-left: 18px;
+    margin-top: 15px;
+}
+
+.model-card li {
+    margin-bottom: 8px;
+}
+
+
+/* =====================================
+   TECHNOLOGIES
+===================================== */
+
+.technology-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.technology-list span {
+    background: #e8f2f7;
+    color: #102b4a;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+    background: #102640;
+    color: white;
+    padding: 40px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer p {
+    color: #c4d1df;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.footer small {
+    color: #94a9bf;
+}
+
+.footer a {
+    color: #65d8c9;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   PREDICTION PAGE
+===================================== */
+
+.prediction-section {
+    background: #f3f6fa;
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+.prediction-container {
+    background: #ffffff;
+    max-width: 750px;
+    width: 100%;
+    margin: auto;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 10px 25px rgba(16, 43, 74, 0.08);
+}
+
+.prediction-container h1 {
+    color: #102b4a;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.prediction-container > p {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.prediction-container label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+    color: #172b46;
+}
+
+.prediction-container input,
+.prediction-container select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #d5dce5;
+    border-radius: 6px;
+    font-size: 15px;
+    background: #ffffff;
+}
+
+.prediction-container input:focus,
+.prediction-container select:focus {
+    outline: none;
+    border-color: #078b83;
+    box-shadow: 0 0 0 2px rgba(7, 139, 131, 0.12);
+}
+
+.prediction-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 28px;
+    background: #0c9d91;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.prediction-container button:hover {
+    background: #08786f;
+}
+
+.back-button,
+.form-back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 22px;
+    background: #102b4a;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.back-button:hover,
+.form-back-button:hover {
+    background: #173c5d;
+}
+
+
+/* =====================================
+   PREDICTION RESULT PAGE
+===================================== */
+
+.result-card {
+    max-width: 700px;
+    text-align: center;
+    margin: 40px auto;
+}
+
+.result-status {
+    display: inline-block;
+    margin: 25px 0;
+    padding: 16px 28px;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.breached {
+    background: #ffe4e4;
+    color: #c53030;
+}
+
+.not-breached {
+    background: #e1f5e8;
+    color: #24834b;
+}
+
+.raw-prediction {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.result-card h3 {
+    color: #102b4a;
+    margin: 25px 0;
+}
+
+
+/* PROBABILITY BARS */
+
+.probability-box {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.probability-item {
+    margin-bottom: 25px;
+}
+
+.probability-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
+    color: #172b46;
+}
+
+.probability-heading strong {
+    color: #102b4a;
+}
+
+.probability-track {
+    width: 100%;
+    height: 13px;
+    background: #e5eaf0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.probability-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.not-breached-fill {
+    background: #0c9d91;
+}
+
+.breached-fill {
+    background: #d9534f;
+}
+
+.result-note {
+    font-size: 13px;
+    color: #718096;
+    margin-top: 25px;
+}
+
+.result-button {
+    display: inline-block;
+    margin: 25px 10px 0;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN - TABLET
+===================================== */
+
+@media (max-width: 900px) {
+
+    .hero-container {
+        grid-template-columns: 1fr;
+    }
+
+    .card-grid,
+    .solution-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-container {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN - MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-title h2 {
+        font-size: 26px;
+    }
+
+    .card-grid,
+    .solution-grid,
+    .model-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ticket {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =====================================
+   PREDICTION PAGE - MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .prediction-section {
+        padding: 30px 12px;
+    }
+
+    .prediction-container {
+        padding: 22px;
+    }
+
+    .prediction-container h1 {
+        font-size: 25px;
+    }
+
+    .result-status {
+        font-size: 18px;
+        padding: 13px 18px;
+    }
+
+    .result-button,
+    .form-back-button {
+        display: block;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+}
+
+
+/* UPDATED RESULT PROBABILITY BARS */
+
+.probability-progress {
+    display: block;
+    width: 100%;
+    height: 14px;
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #e5e7eb;
+}
+
+.probability-progress::-webkit-progress-bar {
+    background-color: #e5e7eb;
+    border-radius: 10px;
+}
+
+.not-breached-progress::-webkit-progress-value {
+    background-color: #14b8a6;
+    border-radius: 10px;
+}
+
+.breached-progress::-webkit-progress-value {
+    background-color: #ef4444;
+    border-radius: 10px;
+}
+
+.not-breached-progress::-moz-progress-bar {
+    background-color: #14b8a6;
+}
+
+.breached-progress::-moz-progress-bar {
+    background-color: #ef4444;
+}
+
+.probability-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* =====================================
+   SIDE-BY-SIDE PREDICTION LAYOUT
+===================================== */
+
+.prediction-layout {
+    width: 95%;
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+    gap: 25px;
+}
+
+.prediction-container {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+}
+
+.prediction-result-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 10px 25px rgba(16, 43, 74, 0.08);
+
+    position: sticky;
+    top: 100px;
+}
+
+.prediction-result-card h2 {
+    color: #102b4a;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.result-description {
+    color: #718096;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.prediction-result-card .result-status {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 21px;
+    margin: 15px 0;
+}
+
+.empty-result {
+    background: #f3f6fa;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.empty-result h3 {
+    color: #102b4a;
+    margin-bottom: 10px;
+}
+
+.empty-result p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.prediction-result-card .probability-box {
+    margin-top: 30px;
+}
+
+.probability-progress {
+    display: block;
+    width: 100%;
+    height: 14px;
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #e5e7eb;
+}
+
+.probability-progress::-webkit-progress-bar {
+    background-color: #e5e7eb;
+    border-radius: 10px;
+}
+
+.not-breached-progress::-webkit-progress-value {
+    background-color: #0c9d91;
+    border-radius: 10px;
+}
+
+.breached-progress::-webkit-progress-value {
+    background-color: #ef4444;
+    border-radius: 10px;
+}
+
+.not-breached-progress::-moz-progress-bar {
+    background-color: #0c9d91;
+}
+
+.breached-progress::-moz-progress-bar {
+    background-color: #ef4444;
+}
+
+
+/* =====================================
+   RESPONSIVE SIDE-BY-SIDE LAYOUT
+===================================== */
+
+@media (max-width: 850px) {
+
+    .prediction-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .prediction-result-card {
+        position: static;
+    }
+
+}
