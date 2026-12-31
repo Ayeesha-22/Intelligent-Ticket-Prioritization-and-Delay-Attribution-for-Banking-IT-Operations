@@ -22,7 +22,17 @@ from catboost import CatBoostClassifier
 # 1. LOAD PREPROCESSED DATASET
 # ==========================================
 
-file_path = r"Backend/Datasets/Processed/Finance_IT_preprocessed.csv"
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+file_path = (
+    BASE_DIR
+    / "Backend"
+    / "Datasets"
+    / "Processed"
+    / "Finance_IT_preprocessed.csv"
+)
 
 df = pd.read_csv(file_path)
 

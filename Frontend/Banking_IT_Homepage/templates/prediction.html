@@ -14,6 +14,8 @@
 
 <body>
 
+    <!-- Navigation Bar -->
+
     <header class="navbar">
         <div class="container nav-container">
 
@@ -28,6 +30,9 @@
 
         </div>
     </header>
+
+
+    <!-- Prediction Section -->
 
     <section class="prediction-section">
 
@@ -46,75 +51,91 @@
                     to predict the SLA status.
                 </p>
 
+
+                <!-- Prediction Form -->
+
                 <form action="{{ url_for('predict') }}" method="POST">
 
                     <label>Time to First Response (Hours)</label>
                     <input type="number" step="any" min="0"
                            name="time_to_first_response_hrs" required>
 
+
                     <label>Description Word Count</label>
                     <input type="number" min="0"
                            name="description_word_count" required>
+
 
                     <label>Agent Queue Depth at Creation</label>
                     <input type="number" min="0"
                            name="agent_queue_depth_at_creation" required>
 
+
                     <label>Number of Status Changes</label>
                     <input type="number" min="0"
                            name="num_status_changes" required>
+
 
                     <label>Created Hour (0-23)</label>
                     <input type="number" min="0" max="23"
                            name="created_hour" required>
 
+
                     <label>Affected Users Count</label>
                     <input type="number" min="0"
                            name="affected_users_count" required>
+
 
                     <label>Created Month (1-12)</label>
                     <input type="number" min="1" max="12"
                            name="created_month" required>
 
+
                     <label>Number of Interactions</label>
                     <input type="number" min="0"
                            name="num_interactions" required>
+
 
                     <label>Number of Reassignments</label>
                     <input type="number" min="0"
                            name="num_reassignments" required>
 
+
                     <label>Attachments Count</label>
                     <input type="number" min="0"
                            name="attachments_count" required>
 
+
                     <label>Initial Assignment Correct?</label>
                     <select name="initial_assignment" required>
+
                         <option value="">Select an option</option>
                         <option value="Yes">Yes</option>
                         <option value="No">No</option>
+
                     </select>
+
 
                     <label>Related Incident Count</label>
                     <input type="number" min="0"
                            name="related_incident_count" required>
 
+
                     <label>First Response SLA Breached?</label>
                     <select name="first_response_sla_breached" required>
+
                         <option value="">Select an option</option>
                         <option value="Yes">Yes</option>
                         <option value="No">No</option>
+
                     </select>
+
 
                     <button type="submit">
                         Predict SLA Status
                     </button>
 
                 </form>
-
-                <a href="{{ url_for('home') }}" class="back-button">
-                    Back to Homepage
-                </a>
 
             </div>
 
@@ -131,26 +152,38 @@
                         Random Forest Model Prediction
                     </p>
 
+
+                    <!-- Prediction Status -->
+
                     <h1 class="result-status
                         {% if prediction == 1 %}
                             breached
                         {% else %}
                             not-breached
                         {% endif %}">
+
                         {{ result }}
+
                     </h1>
+
 
                     <p class="result-description">
                         Prediction Class: {{ prediction }}
                     </p>
+
 
                     <!-- Not Breached Probability -->
 
                     <div class="probability-box">
 
                         <div class="probability-heading">
+
                             <h3>SLA Not Breached</h3>
-                            <strong>{{ probabilities["0"] }}%</strong>
+
+                            <strong>
+                                {{ probabilities["0"] }}%
+                            </strong>
+
                         </div>
 
                         <progress
@@ -167,8 +200,13 @@
                     <div class="probability-box">
 
                         <div class="probability-heading">
+
                             <h3>SLA Breached</h3>
-                            <strong>{{ probabilities["1"] }}%</strong>
+
+                            <strong>
+                                {{ probabilities["1"] }}%
+                            </strong>
+
                         </div>
 
                         <progress
@@ -179,12 +217,17 @@
 
                     </div>
 
+
                     <p class="result-note">
                         Probabilities are model estimates
                         for the two SLA classes.
                     </p>
 
+
                 {% else %}
+
+
+                    <!-- Initial Result Display -->
 
                     <div class="empty-result">
 
@@ -197,6 +240,7 @@
                         </p>
 
                     </div>
+
 
                 {% endif %}
 

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Me | TicketWise</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <section class="about-section">
+
+        <div class="about-container">
+
+            <h1>About the Developer</h1>
+
+            <div class="profile-card">
+
+                <img src="{{ url_for('static', filename='profile.jpeg') }}"
+                   alt="Ayeesha Siddikha H"
+                   class="profile-image">
+
+                <h2>Ayeesha Siddikha H</h2>
+
+                <h3>B.Sc. Computer Science with Data Science</h3>
+
+                <div class="profile-details">
+
+                    <h3>Final Year Project</h3>
+
+                    <p class="project-title">
+                        Intelligent Ticket Prioritization and
+                        Delay Attribution for Banking IT Operations
+                    </p>
+
+                    <h3>Collaborator</h3>
+
+                    <p>
+
+This project, "Intelligent Ticket Prioritization and Delay Attribution for Banking IT Operations," is being developed in collaboration with "Skillshone" as part of our academic project initiative. The project is carried out under the guidance and support of our mentor,MR.Rohit Sai. We are developing a machine learning-based solution to predict SLA breaches and identify the factors contributing to ticket delays in banking IT operations. The project involves historical ticket data analysis, Random Forest model development, model evaluation, and Flask web application integration.</p>
+
+                    <h3>College</h3>
+
+                    <p>SDNB Vaishnav College for Women</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

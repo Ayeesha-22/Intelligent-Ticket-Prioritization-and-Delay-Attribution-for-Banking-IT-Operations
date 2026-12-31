@@ -1,0 +1,16 @@
+Feature,Importance
+time_to_first_response_hrs,0.05462288146609874
+description_word_count,0.05055053499328134
+agent_queue_depth_at_creation,0.048065930258210016
+num_status_changes,0.03880802925310856
+created_hour,0.038589913212665125
+affected_users_count,0.03549466966784342
+created_month,0.0341328820379176
+num_interactions,0.03399392600681251
+num_reassignments,0.025291157226553562
+attachments_count,0.018629873847570057
+initial_assignment_correct_No,0.017306934897458656
+initial_assignment_correct_Yes,0.016177410401691166
+related_incident_count,0.015052974995015301
+first_response_sla_breached_Yes,0.014371288240268988
+first_response_sla_breached_No,0.013339230436915154

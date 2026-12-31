@@ -1,0 +1,4 @@
+Model,Accuracy,Precision,Recall,F1 Score
+Decision Tree,64.23,40.81,56.19,47.28
+Random Forest,70.96,48.97,40.73,44.47
+CatBoost,66.39,43.63,60.71,50.77

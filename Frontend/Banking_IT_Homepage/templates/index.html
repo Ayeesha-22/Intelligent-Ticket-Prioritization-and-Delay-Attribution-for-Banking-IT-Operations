@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,31 +9,33 @@
     <title>Intelligent Ticket Prioritization | Banking IT</title>
 
     <link rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
     <!-- Navigation Bar -->
     <header class="navbar" id="home">
+
         <div class="container nav-container">
 
-            <a href="#home" class="logo">
+            <a href="{{ url_for('home') }}" class="logo">
                 <span class="logo-icon">T</span>
                 <span>TicketWise</span>
             </a>
 
             <nav>
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#problem">Problem</a>
-                <a href="#solution">Solution</a>
-                <a href="#models">ML Models</a>
-                <a href="#benefits">Benefits</a>
-               <a href="{{ url_for('prediction_page') }}">Ticket Details</a>
+                <a href="{{ url_for('home') }}">Home</a>
+
+                <a href="{{ url_for('about') }}">About</a>
+
+                <a href="{{ url_for('prediction_page') }}">
+                    Check Ticket Details
+                </a>
             </nav>
 
         </div>
+
     </header>
 
 
@@ -61,13 +64,16 @@
                 </p>
 
                 <div class="hero-buttons">
+
                     <a href="#solution" class="btn-primary">
                         Explore Our Solution
                     </a>
 
-                    <a href="#about" class="btn-secondary">
+                    <a href="{{ url_for('about') }}"
+                       class="btn-secondary">
                         Learn More
                     </a>
+
                 </div>
 
                 <p class="hero-note">
@@ -81,7 +87,10 @@
             <div class="hero-card">
 
                 <h3>Project Overview</h3>
-                <p class="card-subtitle">Historical Ticket Dataset</p>
+
+                <p class="card-subtitle">
+                    Historical Ticket Dataset
+                </p>
 
                 <div class="stats">
 
@@ -129,12 +138,13 @@
     </section>
 
 
-    <!-- About Section -->
+    <!-- About the Project Section -->
     <section class="section" id="about">
 
         <div class="container">
 
             <div class="section-title">
+
                 <span>ABOUT THE PROJECT</span>
 
                 <h2>Understanding Our Project</h2>
@@ -144,6 +154,7 @@
                     support operations through data analysis
                     and Machine Learning.
                 </p>
+
             </div>
 
             <div class="about-box">
@@ -177,6 +188,7 @@
         <div class="container">
 
             <div class="section-title">
+
                 <span>PROBLEM STATEMENT</span>
 
                 <h2>What Problem Are We Solving?</h2>
@@ -185,44 +197,61 @@
                     Managing thousands of banking IT support tickets
                     can create challenges for support teams.
                 </p>
+
             </div>
 
             <div class="card-grid">
 
                 <div class="info-card">
+
                     <div class="card-icon">01</div>
+
                     <h3>Ticket Delays</h3>
+
                     <p>
                         Some support tickets may not be resolved
                         within their given deadlines.
                     </p>
+
                 </div>
 
                 <div class="info-card">
+
                     <div class="card-icon">02</div>
+
                     <h3>SLA Breaches</h3>
+
                     <p>
                         Missing the agreed resolution time can
                         affect banking IT operations.
                     </p>
+
                 </div>
 
                 <div class="info-card">
+
                     <div class="card-icon">03</div>
+
                     <h3>High Workload</h3>
+
                     <p>
                         Large numbers of pending tickets can
                         increase the workload of support teams.
                     </p>
+
                 </div>
 
                 <div class="info-card">
+
                     <div class="card-icon">04</div>
+
                     <h3>Delay Identification</h3>
+
                     <p>
                         Understanding the factors behind ticket
                         delays can be difficult.
                     </p>
+
                 </div>
 
             </div>
@@ -238,6 +267,7 @@
         <div class="container">
 
             <div class="section-title">
+
                 <span>PROPOSED SOLUTION</span>
 
                 <h2>How Will Our System Work?</h2>
@@ -247,45 +277,61 @@
                     analyse ticket data, predict SLA breaches
                     and identify delay-related factors.
                 </p>
-            </div>
 
+            </div>
 
             <div class="solution-grid">
 
                 <div class="solution-card">
+
                     <span class="step">STEP 01</span>
+
                     <h3>Data Preprocessing</h3>
+
                     <p>
                         Clean and transform the historical
                         ticket dataset for analysis.
                     </p>
+
                 </div>
 
                 <div class="solution-card">
+
                     <span class="step">STEP 02</span>
+
                     <h3>Ticket Analysis</h3>
+
                     <p>
                         Analyse ticket priorities, categories,
                         workload and other details.
                     </p>
+
                 </div>
 
                 <div class="solution-card">
+
                     <span class="step">STEP 03</span>
+
                     <h3>SLA Breach Prediction</h3>
+
                     <p>
                         Use Machine Learning models to predict
                         whether tickets may breach their SLA.
                     </p>
+
                 </div>
 
                 <div class="solution-card">
+
                     <span class="step">STEP 04</span>
+
                     <h3>Delay Analysis</h3>
+
                     <p>
                         Identify the important factors
                         associated with ticket delays.
                     </p>
+
                 </div>
 
             </div>
@@ -301,6 +347,7 @@
         <div class="container">
 
             <div class="section-title">
+
                 <span>MACHINE LEARNING</span>
 
                 <h2>Models Under Consideration</h2>
@@ -310,8 +357,8 @@
                     algorithms to identify the best-performing
                     model for SLA breach prediction.
                 </p>
-            </div>
 
+            </div>
 
             <div class="model-grid">
 
@@ -387,6 +434,7 @@
         <div class="container">
 
             <div class="section-title">
+
                 <span>EXPECTED BENEFITS</span>
 
                 <h2>Benefits of Our Project</h2>
@@ -395,45 +443,61 @@
                     The proposed system aims to support
                     better ticket management and decision-making.
                 </p>
-            </div>
 
+            </div>
 
             <div class="card-grid">
 
                 <div class="info-card">
+
                     <div class="card-icon">01</div>
+
                     <h3>Early Risk Identification</h3>
+
                     <p>
                         Identify tickets that may miss their
                         SLA deadlines.
                     </p>
+
                 </div>
 
                 <div class="info-card">
+
                     <div class="card-icon">02</div>
+
                     <h3>Better Prioritization</h3>
+
                     <p>
                         Help IT teams identify tickets
                         that need more attention.
                     </p>
+
                 </div>
 
                 <div class="info-card">
+
                     <div class="card-icon">03</div>
+
                     <h3>Delay Insights</h3>
+
                     <p>
                         Understand factors associated
                         with ticket delays.
                     </p>
+
                 </div>
 
                 <div class="info-card">
+
                     <div class="card-icon">04</div>
+
                     <h3>Better Decisions</h3>
+
                     <p>
                         Support improved monitoring
                         of IT support operations.
                     </p>
+
                 </div>
 
             </div>
@@ -449,6 +513,7 @@
         <div class="container">
 
             <div class="section-title">
+
                 <span>TECHNOLOGIES</span>
 
                 <h2>Tools and Technologies</h2>
@@ -457,8 +522,8 @@
                     Technologies planned for data analysis,
                     Machine Learning and website development.
                 </p>
-            </div>
 
+            </div>
 
             <div class="technology-list">
 
@@ -484,6 +549,7 @@
         <div class="container footer-content">
 
             <div>
+
                 <h3>TicketWise</h3>
 
                 <p>
@@ -491,7 +557,10 @@
                     Delay Attribution for Banking IT Operations
                 </p>
 
-                <small>Financial Services | Academic Project</small>
+                <small>
+                    Financial Services | Academic Project
+                </small>
+
             </div>
 
             <a href="#home">Back to Top ↑</a>
